@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Sajan Kushwaha - Premium 3D Creative Portfolio
 
-## Getting Started
+A premium, modern, highly interactive 3D portfolio website built using **Next.js (App Router)**, **React Three Fiber (Three.js)**, **Material UI (MUI v6)**, **Framer Motion**, **GSAP ScrollTrigger**, and **Lenis Smooth Scroll**.
 
-First, run the development server:
+This portfolio features an Awwwards-inspired design focusing on rich aesthetics, dark/light modes, micro-interactions, responsive styling, and fluid WebGL 3D visualizations.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🛠️ Tech Stack
+
+- **Core Framework:** Next.js 15+ (App Router, JavaScript)
+- **Styling & UI:** Material UI (MUI v6) & Emotion CSS
+- **3D Engines:** Three.js, `@react-three/fiber`, and `@react-three/drei`
+- **Animations:** GSAP (ScrollTrigger) & Framer Motion
+- **Scrolling Physics:** Lenis Smooth Scroll
+- **Contact Integration:** EmailJS Browser SDK
+- **Icons:** React Icons & MUI Icons
+
+---
+
+## 📂 Project Structure
+
+```text
+├── app/
+│   ├── globals.css          # Core premium design system, custom scrollbars, grids & noise overlays
+│   ├── layout.js            # Next.js Root Layout (Google fonts & registries setup)
+│   └── page.js              # Home page orchestrator
+├── components/
+│   ├── 3d/
+│   │   ├── HeroScene.js     # Distorted wireframe sphere, particles, and floating elements
+│   │   ├── SkillsCloud.js   # 3D Fibonacci sphere word cloud
+│   │   └── ContactScene.js  # Reflective metallic torus knot
+│   ├── sections/
+│   │   ├── Hero.js          # Interactive landing page with role typewriter effect
+│   │   ├── About.js         # Bio & education detail cards with stat counter
+│   │   ├── Skills.js        # Progress bars & WebGL word cloud container
+│   │   ├── Projects.js      # Awwwards-style showcase with 3D tilt interaction cards
+│   │   ├── Experience.js    # Chronological vertical timeline powered by GSAP ScrollTrigger
+│   │   ├── Testimonials.js  # 3D slide-carousel with auto-play using Framer Motion
+│   │   └── Contact.js       # Validated form with EmailJS integration
+│   ├── ui/
+│   │   ├── Navbar.js        # Responsive glassmorphism AppBar with Theme toggle
+│   │   └── CustomCursor.js  # Soft background cursor-glow follower
+│   ├── ThemeRegistry.js     # Light/Dark mode Material UI theme setup
+│   └── SmoothScroll.js      # Lenis and GSAP ScrollTrigger sync hook
+├── public/
+│   ├── images/              # Custom project screenshots
+│   └── Sajan_Kushwaha_Resume.pdf  # Downloadable PDF profile overview
+├── package.json
+└── jsconfig.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 🚀 Getting Started
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Install Dependencies
+Run the package installation with peer dependency support enabled:
+```bash
+npm install --legacy-peer-deps
+```
 
-## Learn More
+### 2. Run the Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Build for Production
+To build and optimize the portfolio for production:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🔒 Environment Variables
 
-## Deploy on Vercel
+To activate the contact form through EmailJS, create a `.env.local` file in your root folder and add your credentials:
+```env
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
+```
+*Note: If these variables are not present, the contact form operates in **Demo Mode**, displaying mock validation success animations.*
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📄 License & Contact
+Developed by **Sajan Kushwaha** (Frontend Developer).
+- Email: [sajankushwaha885@gmail.com](mailto:sajankushwaha885@gmail.com)
+- LinkedIn: [Sajan Kushwaha](https://www.linkedin.com/in/sajan-kushwaha-9aa52728a/)
+- Address: Vapi, Gujarat, India
