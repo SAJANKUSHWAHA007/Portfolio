@@ -17,8 +17,13 @@ export default function ParticleBackground({ absolute = false }) {
 
     let animationFrameId;
     let particles = [];
+    // detect touch / mobile devices
+    const isMobileDevice = (typeof window !== 'undefined') && (window.matchMedia ? window.matchMedia('(pointer: coarse)').matches : window.innerWidth < 768);
+    let lastTick = 0;
+    const targetFPS = isMobileDevice ? 30 : 60;
     
     const getParticleCount = (width) => {
+      if (isMobileDevice) return absolute ? 8 : 12;
       if (width < 600) return absolute ? 15 : 25;
       if (width < 1024) return absolute ? 35 : 55;
       return absolute ? 55 : 95;
@@ -33,12 +38,13 @@ export default function ParticleBackground({ absolute = false }) {
         height = canvas.parentElement.clientHeight;
       }
       
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
+      const dpr = isMobileDevice ? Math.min(1.5, window.devicePixelRatio || 1) : (window.devicePixelRatio || 1);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
-      ctx.scale(dpr, dpr);
+      if (ctx.setTransform) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      else ctx.scale(dpr, dpr);
 
       initParticles(width, height);
     };
@@ -104,9 +110,13 @@ export default function ParticleBackground({ absolute = false }) {
     };
 
     const tick = () => {
+      const now = performance.now();
       const width = absolute && canvas.parentElement ? canvas.parentElement.clientWidth : window.innerWidth;
       const height = absolute && canvas.parentElement ? canvas.parentElement.clientHeight : window.innerHeight;
-      drawParticles(width, height);
+      if (now - lastTick >= (1000 / targetFPS)) {
+        drawParticles(width, height);
+        lastTick = now;
+      }
       animationFrameId = requestAnimationFrame(tick);
     };
 

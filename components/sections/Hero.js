@@ -8,6 +8,7 @@ import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
 import { useTheme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
 import HeroBackground from '@/components/sections/HeroBackground';
 
@@ -21,6 +22,7 @@ const words = [
 
 export default function Hero() {
   const theme = useTheme();
+  const isTouch = useMediaQuery('(pointer: coarse)', { noSsr: true });
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
@@ -295,7 +297,7 @@ export default function Hero() {
           transform: 'translateX(-50%)',
           cursor: 'pointer',
           zIndex: 10,
-          display: 'flex',
+          display: isTouch ? 'none' : 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           gap: 1,

@@ -1,5 +1,5 @@
 'use client';
-import React, { useRef, useEffect, useMemo } from 'react';
+import React, { useRef, useEffect, useMemo, useState } from 'react';
 import Box from '@mui/material/Box';
 import { useTheme } from '@mui/material/styles';
 
@@ -55,8 +55,16 @@ export default function SkillsCloud() {
 
   const points = useMemo(() => getSpherePoints(skills.length, 135), []);
 
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia ? window.matchMedia('(pointer: coarse)') : null;
+    setIsTouchDevice(!!(mq && mq.matches));
+  }, []);
   useEffect(() => {
     let frameId;
+    if (isTouchDevice) return;
     const update = () => {
       const rot = rotationRef.current;
       
@@ -118,11 +126,12 @@ export default function SkillsCloud() {
 
     frameId = requestAnimationFrame(update);
     return () => cancelAnimationFrame(frameId);
-  }, []);
+  }, [isTouchDevice]);
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
+    if (isTouchDevice) return; // skip dragging handlers on touch devices
 
     const onMouseDown = (e) => {
       isDraggingRef.current = true;
@@ -185,7 +194,31 @@ export default function SkillsCloud() {
       window.removeEventListener('touchmove', onTouchMove);
       container.removeEventListener('touchend', onTouchEnd);
     };
-  }, []);
+  }, [isTouchDevice]);
+
+  if (isTouchDevice) {
+    return (
+      <Box sx={{ width: '100%', display: 'flex', flexWrap: 'wrap', gap: 1, justifyContent: 'center', py: 2 }}>
+        {skills.map((skill) => (
+          <Box
+            key={skill.name}
+            sx={{
+              px: 2,
+              py: 1,
+              borderRadius: '14px',
+              border: `1px solid ${skill.color}33`,
+              background: isDark ? 'rgba(6,10,25,0.6)' : 'rgba(255,255,255,0.9)',
+              color: skill.color === '#FFFFFF' && !isDark ? '#1A1A2E' : skill.color,
+              fontWeight: 700,
+              fontSize: '0.85rem',
+            }}
+          >
+            {skill.name}
+          </Box>
+        ))}
+      </Box>
+    );
+  }
 
   return (
     <Box

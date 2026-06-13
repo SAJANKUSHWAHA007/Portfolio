@@ -6,8 +6,8 @@ import { useTheme } from '@mui/material/styles';
 
 export default function CustomCursor() {
   const theme = useTheme();
-  const isTouch = useMediaQuery('(pointer: coarse)');
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const isTouch = useMediaQuery('(pointer: coarse)', { noSsr: true });
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'), { noSsr: true });
 
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);

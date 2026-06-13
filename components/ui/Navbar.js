@@ -98,7 +98,7 @@ export default function Navbar() {
               aria-controls="menu-appbar"
               aria-haspopup="true"
               onClick={handleOpenNavMenu}
-              color="inherit"
+              sx={{ color: theme.palette.text.primary }}
             >
               <MenuIcon />
             </IconButton>
@@ -203,7 +203,7 @@ export default function Navbar() {
 
           {/* Dark / Light Toggle */}
           <Box sx={{ flexGrow: 0 }}>
-            <IconButton onClick={colorMode.toggleColorMode} color="inherit" aria-label="Toggle Light/Dark Theme">
+            <IconButton onClick={colorMode.toggleColorMode} aria-label="Toggle Light/Dark Theme" sx={{ color: theme.palette.text.primary }}>
               {theme.palette.mode === 'dark' ? <Brightness7Icon /> : <Brightness4Icon />}
             </IconButton>
           </Box>
